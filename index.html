@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тестке дайындық</title>
+<meta name="claude:search" content="Сабақтарға бөлінген тест тапсыруға арналған минималистік сайт. Сұрақтар реті тұрақты, жауап нұсқалары әр жолы кездейсоқ араласады. Дұрыс жауап жасыл, қате жауап қызыл болып белгіленеді, прогресс сақталады, қателерді бөлек қайта өтуге болады. Quiz, exam practice, test trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0e1320);--card:light-dark(#fff,#161d2c);--line:light-dark(#e2e7ef,#273047);--ink:light-dark(#0f172a,#eef1f7);--mut:light-dark(#667085,#9aa4b8);--blue:#1660f0;--soft:light-dark(#e9eef8,#212a3e);--ok:#16a34a;--okbg:light-dark(#e8f8ee,#11301f);--bad:#dc2626;--badbg:light-dark(#fdeded,#3a1719)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#app{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}
+.btn{display:block;width:100%;min-height:54px;border-radius:16px;font-weight:800;font-size:17px;margin-top:12px}
+.pri{background:var(--blue);color:#fff;box-shadow:0 8px 20px -10px var(--blue)}
+.sec{background:var(--card);border:1px solid var(--line)}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:14px;padding:6px 0}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--blue);display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -8px var(--blue)}
+.top h1{font-size:18px;font-weight:800;line-height:1.2}
+.top p{font-size:14px;color:var(--mut)}
+.top .home{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px;flex:none}
+.hero{margin:16px -16px 0;padding:30px 24px;background:linear-gradient(135deg,#1347c9,#1a66f5);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:40px;width:260px;height:260px;border-radius:50%;border:44px solid rgba(255,255,255,.07)}
+.hero small{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.75}
+.hero h2{font-size:clamp(30px,8vw,40px);line-height:1.08;font-weight:800;margin:10px 0 12px;position:relative}
+.hero p{opacity:.85;font-size:16px;position:relative}
+.pill{display:inline-block;margin-top:20px;background:rgba(255,255,255,.16);border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;position:relative}
+@media(min-width:672px){.hero{margin:16px 0 0;border-radius:22px}}
+.resume{border-color:#b9cdf7}
+.resume h3,.card h3{font-size:19px;font-weight:800}
+.card h2{font-size:24px;font-weight:800;margin-bottom:10px}
+.lesson{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:12px;min-height:76px}
+.num{width:44px;height:44px;border-radius:13px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:800;flex:none}
+.lesson b{display:block;font-size:17px}
+.lesson span{font-size:14px;color:var(--mut)}
+.lesson i{margin-left:auto;font-style:normal;font-size:22px;color:var(--mut)}
+.bar{height:6px;border-radius:9px;background:var(--soft);margin-top:8px;overflow:hidden}
+.bar div{height:100%;background:var(--blue);border-radius:9px;transition:width .3s}
+.dots p{margin-top:12px;color:var(--mut)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.range label{font-size:14px;color:var(--mut);font-weight:600}
+.range input{display:block;width:100%;margin-top:6px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px Inter,sans-serif;padding:0 14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-size:24px;font-weight:800}
+.qhead{display:flex;justify-content:space-between;font-weight:800;margin-top:18px}
+.qhead span{color:var(--mut);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--mut);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px}
+.q{font-size:clamp(20px,5.4vw,24px);font-weight:800;line-height:1.3;margin:18px 0 20px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;font-size:17px;font-weight:500;min-height:64px;transition:background .15s,border-color .15s}
+.opt em{font-style:normal;width:40px;height:40px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--mut);flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok em{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad em{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.big{font-size:56px;font-weight:800;line-height:1;margin:8px 0}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res div{border-radius:16px;padding:14px;font-weight:700}
+.res b{display:block;font-size:28px}
+.note{margin-top:14px;font-size:13px;color:var(--mut)}
+</style>
+<div id="app"><p class="mut" style="padding:40px 0;text-align:center">Жүктелуде…</p></div>
+
+<script>
+{
+const app=document.getElementById('app');
+const L='ABCDEFGH';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,S={},timer=null;
+try{S=JSON.parse(localStorage.getItem('qt1'))||{}}catch(e){}
+S.last=S.last||{};S.sess=S.sess||{};S.wrong=S.wrong||{};
+const save=()=>{try{localStorage.setItem('qt1',JSON.stringify(S))}catch(e){}};
+
+/* нақты кездейсоқтық: crypto + Fisher–Yates */
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffle=n=>{const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}return p};
+/* алдыңғы талпыныстағы орнында бірде-бір нұсқа қалмайды */
+const order=(key,n)=>{const prev=S.last[key];let p;for(let t=0;t<500;t++){p=shuffle(n);if(!prev||prev.length!==n||n<2||p.every((v,i)=>v!==prev[i]))break}S.last[key]=p;return p};
+
+const lesson=id=>D.lessons.find(l=>l.id===id);
+const open=s=>s&&s.i<s.qs.length;
+const logo='<div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+const top=(home)=>`<div class="top">${logo}<div><h1>${esc(D.title)}</h1><p>${esc(D.subtitle)}</p></div>${home?'<button class="home" data-go="home">Басты бет</button>':''}</div>`;
+const go=h=>{clearTimeout(timer);h();scrollTo(0,0)};
+
+function home(){
+  const total=D.lessons.reduce((a,l)=>a+l.questions.length,0);
+  const r=S.lastLesson&&lesson(S.lastLesson),rs=r&&S.sess[r.id];
+  app.innerHTML=top(false)+`
+  <div class="hero"><small>ЕМТИХАНҒА ДАЙЫНДЫҚ</small><h2>${esc(D.heroTitle)}</h2><p>${esc(D.heroText)}</p>
+  <span class="pill">${D.lessons.length} сабақ · ${total} сұрақ</span></div>
+  ${open(rs)?`<div class="card resume"><h3>Аяқталмаған тест</h3><p class="mut">${esc(r.title)} · ${rs.i} / ${rs.qs.length} сұраққа жауап берілген</p>
+  <button class="btn pri" data-cont="${esc(r.id)}">Жалғастыру</button></div>`:''}
+  <div class="card"><h2>Сабақтар</h2><p class="mut">Сабақты таңдап, тестті баста.</p>
+  ${D.lessons.map((l,k)=>{const s=S.sess[l.id],w=(S.wrong[l.id]||[]).length;
+    return `<button class="lesson" data-les="${esc(l.id)}"><div class="num">${k+1}</div><div style="flex:1"><b>${esc(l.title)}</b>
+    <span>${l.questions.length} сұрақ${w?` · ${w} қате`:''}${open(s)?` · ${s.i}/${s.qs.length}`:''}</span>
+    ${open(s)?`<div class="bar"><div style="width:${s.i/s.qs.length*100}%"></div></div>`:''}</div><i>›</i></button>`}).join('')}
+  </div>`;
+}
+
+function lessonView(id){
+  const l=lesson(id),n=l.questions.length,s=S.sess[id],w=(S.wrong[id]||[]).length;
+  app.innerHTML=top(true)+`
+  <div class="card"><div class="chips"><span class="chip">${esc(l.title)}</span></div>
+  <h2 style="margin-top:14px">Тест өту</h2>
+  <p class="mut">${n} сұрақ құжаттағы ретімен беріледі. Әр жаңа тестте жауап нұсқаларының реті жаңадан араласады.</p>
+  <div class="dots"><p><span class="dot" style="background:var(--ok)"></span>Дұрыс жауап жасыл түспен белгіленеді.</p>
+  <p><span class="dot" style="background:var(--bad)"></span>Қате жауап қызыл түспен, дұрыс нұсқа жасыл түспен көрсетіледі.</p></div>
+  ${open(s)?`<button class="btn pri" data-cont="${esc(id)}">Жалғастыру · ${s.i}/${s.qs.length}</button>`:''}
+  <div class="range"><label>Қай сұрақтан<input id="from" type="number" inputmode="numeric" min="1" max="${n}" value="1"></label>
+  <label>Қай сұраққа дейін<input id="to" type="number" inputmode="numeric" min="1" max="${n}" value="${n}"></label></div>
+  <button class="btn ${open(s)?'sec':'pri'}" data-start="${esc(id)}">${open(s)?'Жаңадан бастау':'Тест өту'}</button>
+  </div>
+  ${w?`<div class="card"><h3>Қателер</h3><p class="mut">${w} сұраққа қате жауап бергенсің.</p><button class="btn sec" data-wrong="${esc(id)}">Қателерді қайта өту</button></div>`:''}
+  <div class="card"><h3>Тест туралы</h3>
+  <div class="row"><span class="mut">Сұрақ</span><b>${n}</b></div>
+  <div class="row"><span class="mut">Реті</span><b>1–${n}</b></div>
+  <div class="row"><span class="mut">Нұсқалар</span><b>Кездейсоқ</b></div>
+  <div class="row"><span class="mut">Қателер</span><b>${w}</b></div></div>`;
+}
+
+function start(id,qs,mode){
+  const l=lesson(id),o={};
+  qs.forEach(qi=>o[qi]=order(id+':'+qi,l.questions[qi].o.length));
+  S.sess[id]={qs,o,i:0,ok:0,bad:[],mode};S.lastLesson=id;save();quiz(id);
+}
+
+function quiz(id){
+  const l=lesson(id),s=S.sess[id];
+  if(!open(s))return result(id);
+  S.lastLesson=id;save();
+  const qi=s.qs[s.i],q=l.questions[qi],o=s.o[qi];
+  app.innerHTML=top(true)+`
+  <div class="qhead">Сұрақ ${s.i+1} / ${s.qs.length}<span>${s.i} жауап берілді</span></div>
+  <div class="bar"><div style="width:${s.i/s.qs.length*100}%"></div></div>
+  <div class="card"><div class="chips"><span class="chip">${esc(l.title)}</span><span class="chip">№ ${qi+1}</span>${s.mode==='wrong'?'<span class="chip">Қателер</span>':''}</div>
+  <p class="q">${esc(q.q)}</p>
+  ${o.map((oi,k)=>`<button class="opt" data-oi="${oi}"><em>${L[k]}</em><span>${esc(q.o[oi])}</span></button>`).join('')}
+  </div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(id,+b.dataset.oi));
+}
+
+function answer(id,oi){
+  const l=lesson(id),s=S.sess[id],qi=s.qs[s.i],q=l.questions[qi],right=oi===q.a;
+  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.oi;if(v===q.a)b.classList.add('ok');else if(v===oi)b.classList.add('bad')});
+  const w=new Set(S.wrong[id]||[]);
+  if(right){s.ok++;w.delete(qi)}else{s.bad.push(qi);w.add(qi)}
+  S.wrong[id]=[...w].sort((a,b)=>a-b);s.i++;save();
+  timer=setTimeout(()=>{quiz(id);scrollTo(0,0)},right?2000:2500);
+}
+
+function result(id){
+  const l=lesson(id),s=S.sess[id],n=s.qs.length,w=(S.wrong[id]||[]).length;
+  app.innerHTML=top(true)+`
+  <div class="card"><div class="chips"><span class="chip">${esc(l.title)}</span></div>
+  <h2 style="margin-top:14px">Тест аяқталды</h2>
+  <p class="big">${s.ok} / ${n}</p><p class="mut">${n?Math.round(s.ok/n*100):0}% дұрыс</p>
+  <div class="res"><div style="background:var(--okbg);color:var(--ok)"><b>${s.ok}</b>Дұрыс</div><div style="background:var(--badbg);color:var(--bad)"><b>${n-s.ok}</b>Қате</div></div>
+  ${w?`<button class="btn pri" data-wrong="${esc(id)}">Қателерді қайта өту · ${w}</button>`:''}
+  <button class="btn sec" data-les="${esc(id)}">Қайта тапсыру</button>
+  <button class="btn sec" data-go="home">Басты бет</button></div>`;
+}
+
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)go(home);
+  else if(d.les)go(()=>lessonView(d.les));
+  else if(d.cont)go(()=>quiz(d.cont));
+  else if(d.wrong)go(()=>start(d.wrong,[...S.wrong[d.wrong]],'wrong'));
+  else if(d.start){
+    const n=lesson(d.start).questions.length;
+    let f=Math.min(n,Math.max(1,parseInt(document.getElementById('from').value)||1));
+    let t=Math.min(n,Math.max(1,parseInt(document.getElementById('to').value)||n));
+    if(f>t)[f,t]=[t,f];
+    go(()=>start(d.start,Array.from({length:t-f+1},(_,k)=>f-1+k),'normal'));
+  }
+});
+
+fetch('questions.json').then(r=>r.json()).then(j=>{D=j;
+  D.lessons.forEach(l=>{const s=S.sess[l.id];if(s&&s.qs.some(qi=>qi>=l.questions.length))delete S.sess[l.id]});
+  home()}).catch(()=>{app.innerHTML='<p class="mut" style="padding:40px 0;text-align:center">Сұрақтар жүктелмеді. Бетті жаңартып көр.</p>'});
+}
+</script>
+</body>
+</html>
